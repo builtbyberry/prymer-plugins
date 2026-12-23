@@ -1,0 +1,23 @@
+{
+    "name": "prymer",
+    "version": "0.1.1",
+    "description": "Your AI reads your team's notes before it acts, your chats are saved as your team says, and your AI can search and write notes. It sets Prymer up on your Mac for you.",
+    "author": {
+        "name": "Prymer",
+        "url": "https://prymer.app"
+    },
+    "homepage": "https://prymer.app",
+    "license": "Apache-2.0",
+    "keywords": ["prymer", "notes", "memory", "mcp"],
+    "mcpServers": "./.mcp.json",
+    "hooks": "./hooks/hooks.json",
+    "interface": {
+        "displayName": "Prymer",
+        "shortDescription": "Your team's notes, read before your AI acts.",
+        "longDescription": "Prymer gives your team's AI a memory, and gives people the final say over what it remembers. Your AI reads your team's notes before it acts, your chats are saved as your team says, and your AI can search and write notes. It sets Prymer up on your Mac for you.",
+        "developerName": "Prymer",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://prymer.app"
+    }
+}

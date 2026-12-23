@@ -1,0 +1,19 @@
+{
+    "name": "prymer-machine",
+    "interface": {
+        "displayName": "Prymer"
+    },
+    "plugins": [
+        {
+            "name": "prymer",
+            "source": {
+                "source": "local",
+                "path": "./codex"
+            },
+            "policy": {
+                "installation": "AVAILABLE"
+            },
+            "category": "Productivity"
+        }
+    ]
+}

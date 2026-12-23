@@ -1,0 +1,14 @@
+{
+    "name": "prymer-machine",
+    "owner": {
+        "name": "Prymer"
+    },
+    "description": "Prymer gives your team's AI a memory, and gives you the final say over what it remembers.",
+    "plugins": [
+        {
+            "name": "prymer",
+            "source": "./claude-code",
+            "description": "Your AI reads your team's notes before it acts, your chats are saved as your team says, and your AI can search and write notes. It sets Prymer up on your Mac for you."
+        }
+    ]
+}

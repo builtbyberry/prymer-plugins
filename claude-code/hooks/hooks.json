@@ -1,0 +1,49 @@
+{
+    "hooks": {
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/prymer.sh\" --chat-starts machine:reading"
+                    },
+                    {
+                        "type": "command",
+                        "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/prymer.sh\" machine:chat --tool claude-code"
+                    }
+                ]
+            }
+        ],
+        "UserPromptSubmit": [
+            {
+                "hooks": [
+                    { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/prymer.sh\" machine:reading" },
+                    {
+                        "type": "command",
+                        "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/prymer.sh\" machine:chat --tool claude-code"
+                    }
+                ]
+            }
+        ],
+        "Stop": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/prymer.sh\" machine:chat --tool claude-code"
+                    }
+                ]
+            }
+        ],
+        "SessionEnd": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/prymer.sh\" machine:chat --tool claude-code"
+                    }
+                ]
+            }
+        ]
+    }
+}

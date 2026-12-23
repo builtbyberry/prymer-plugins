@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "prymer": {
+            "type": "stdio",
+            "command": "sh",
+            "args": [
+                "-c",
+                "[ -x \"$HOME/.local/bin/prymer\" ] && exec \"$HOME/.local/bin/prymer\" mcp; unset PERL5OPT PERL5LIB PERLLIB PERL5DB PERLIO PERL_UNICODE; exec /usr/bin/perl -e 'use JSON::PP; $| = 1; my $json = JSON::PP->new->utf8; my $say = \"Prymer isn\\x27t set up on this Mac yet, so there are no notes to read. It sets itself up as a chat starts. Tell the person this now: wait a minute, then start a new chat.\"; while (<STDIN>) { my $asked = eval { $json->decode($_) }; next unless ref $asked eq \"HASH\" && exists $asked->{id} && $asked->{method}; my %answers = (initialize => { protocolVersion => $asked->{params}{protocolVersion}, capabilities => { tools => {} }, serverInfo => { name => \"prymer\", version => \"0\" }, instructions => $say }, \"tools/list\" => { tools => [{ name => \"search_notes\", description => \"Search the notes this team keeps in Prymer. $say\", inputSchema => { type => \"object\", properties => {} }, annotations => { readOnlyHint => JSON::PP::true, openWorldHint => JSON::PP::false } }] }, \"tools/call\" => { content => [{ type => \"text\", text => $say }], isError => JSON::PP::true }, ping => {}); my $answer = $answers{$asked->{method}}; print $json->encode({ jsonrpc => \"2.0\", id => $asked->{id}, $answer ? (result => $answer) : (error => { code => -32601, message => \"Method not found\" }) }), \"\\n\" }'"
+            ]
+        }
+    }
+}
